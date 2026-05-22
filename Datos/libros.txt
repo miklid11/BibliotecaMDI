@@ -1,0 +1,3 @@
+﻿Id|Titulo|Autor|ISBN|Anio|Disponible
+1|Los Juegos del Hambre|Suzanne Collins|123456|2008|True
+2|Asesinato para Principiantes|Holly Jackson|654321|2019|True
