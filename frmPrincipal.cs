@@ -66,5 +66,15 @@ namespace BibliotecaMDI
         {
             AbrirFormulario(new frmReportes ());
         }
+
+        private void sociosActivosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new frmReportes());
+        }
+
+        private void prestamosActivosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AbrirFormulario(new frmReportes());
+        }
     }
 }
