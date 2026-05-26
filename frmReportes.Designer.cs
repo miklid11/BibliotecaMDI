@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             this.dgvReportes = new System.Windows.Forms.DataGridView();
+            this.lblMensaje = new System.Windows.Forms.Label();
             this.btnLibrosMasPrestados = new System.Windows.Forms.Button();
             this.btnSociosActivos = new System.Windows.Forms.Button();
             this.btnPrestamosActivos = new System.Windows.Forms.Button();
@@ -38,11 +39,25 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvReportes)).BeginInit();
             this.SuspendLayout();
             // 
+            // lblMensaje
+            // 
+            this.lblMensaje.BackColor = System.Drawing.Color.LightYellow;
+            this.lblMensaje.Dock = System.Windows.Forms.DockStyle.Top;
+            this.lblMensaje.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F);
+            this.lblMensaje.Location = new System.Drawing.Point(0, 0);
+            this.lblMensaje.Name = "lblMensaje";
+            this.lblMensaje.Padding = new System.Windows.Forms.Padding(8, 3, 0, 0);
+            this.lblMensaje.Size = new System.Drawing.Size(800, 24);
+            this.lblMensaje.TabIndex = 7;
+            this.lblMensaje.Text = "";
+            this.lblMensaje.Visible = false;
+            this.lblMensaje.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // dgvReportes
             // 
             this.dgvReportes.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
             this.dgvReportes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dgvReportes.Location = new System.Drawing.Point(13, 15);
+            this.dgvReportes.Location = new System.Drawing.Point(13, 39);
             this.dgvReportes.Name = "dgvReportes";
             this.dgvReportes.ReadOnly = true;
             this.dgvReportes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -114,6 +129,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.lblMensaje);
             this.Controls.Add(this.btnSociosSinPrestamos);
             this.Controls.Add(this.btnLibrosDisponibles);
             this.Controls.Add(this.btnPrestamosVencidos);
@@ -123,6 +139,7 @@
             this.Controls.Add(this.dgvReportes);
             this.Name = "frmReportes";
             this.Text = "Reportes";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.frmReportes_FormClosing);
             ((System.ComponentModel.ISupportInitialize)(this.dgvReportes)).EndInit();
             this.ResumeLayout(false);
 
@@ -137,5 +154,6 @@
         private System.Windows.Forms.Button btnPrestamosVencidos;
         private System.Windows.Forms.Button btnLibrosDisponibles;
         private System.Windows.Forms.Button btnSociosSinPrestamos;
+        private System.Windows.Forms.Label lblMensaje;
     }
 }

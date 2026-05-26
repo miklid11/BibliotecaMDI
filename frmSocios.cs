@@ -12,6 +12,11 @@ using System.IO;
 
 namespace BibliotecaMDI
 {
+    /// <summary>
+    /// Formulario para gestionar socios: carga y persiste datos, muestra la lista en un DataGridView y permite crear,
+    /// modificar, eliminar y buscar registros.
+    /// </summary>
+    
     public partial class frmSocios : Form
     {
         private List<Socio> listaSocios = new List<Socio>();

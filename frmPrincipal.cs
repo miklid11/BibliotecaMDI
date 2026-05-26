@@ -9,6 +9,13 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace BibliotecaMDI
+/// <summary>
+/// Natalia Alizee Hernandez Ramos 
+/// 113450
+/// 26-05-2026
+/// Programa de gestion de biblioteca con MDI, permite gestionar libros, socios y préstamos, así como generar reportes.
+/// <summary>
+/// 
 {
     public partial class frmPrincipal : Form
     {

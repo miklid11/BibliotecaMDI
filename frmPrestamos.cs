@@ -12,6 +12,11 @@ using System.IO;
 
 namespace BibliotecaMDI
 {
+    /// <summary>
+    /// Formulario de WinForms que gestiona préstamos de libros: carga y guarda libros, socios y préstamos desde
+    /// archivos de texto, registra préstamos y devoluciones, y actualiza los controles de la interfaz.
+    /// </summary>
+    
     public partial class frmPrestamos : Form
     {
         private List<Libro> listaLibros = new List<Libro>();

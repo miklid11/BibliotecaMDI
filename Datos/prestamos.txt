@@ -1,1 +1,2 @@
 ﻿Id|IdLibro|IdSocio|FechaPrestamo|FechaDevolucion|Estado
+1|1|1|01/02/2025|15/02/2025|Prestado

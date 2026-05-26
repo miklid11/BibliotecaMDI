@@ -12,20 +12,41 @@ using System.IO;
 
 namespace BibliotecaMDI
 {
+    /// <summary>
+    /// Programa de gestión de biblioteca con MDI, permite gestionar libros, socios y préstamos, así como generar reportes.
+    /// </summary>
     public partial class frmReportes : Form
     {
         private List<Libro> listaLibros = new List<Libro>();
         private List<Socio> listaSocios = new List<Socio>();
         private List<Prestamo> listaPrestamos = new List<Prestamo>();
-        private string rutaLibros = "Datos/libros.txt";
-        private string rutaSocios = "Datos/socios.txt";
-        private string rutaPrestamos = "Datos/prestamos.txt";
+        private string rutaLibros;
+        private string rutaSocios;
+        private string rutaPrestamos;
         public frmReportes()
         {
             InitializeComponent();
+            // Usar rutas absolutas basadas en el directorio de la aplicación
+            rutaLibros = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Datos", "libros.txt");
+            rutaSocios = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Datos", "socios.txt");
+            rutaPrestamos = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Datos", "prestamos.txt");
             CargarLibros();
             CargarSocios();
             CargarPrestamos();
+        }
+
+        private void SetStatus(string mensaje)
+        {
+            if (lblMensaje == null) return;
+            lblMensaje.Text = mensaje;
+            lblMensaje.Visible = true;
+        }
+
+        private void ClearStatus()
+        {
+            if (lblMensaje == null) return;
+            lblMensaje.Text = string.Empty;
+            lblMensaje.Visible = false;
         }
         private void CargarLibros()
         {
@@ -121,7 +142,67 @@ namespace BibliotecaMDI
                 .Take(5)
                 .ToList();
             dgvReportes.DataSource = null;
+            if (reporte == null || reporte.Count == 0)
+            {
+                ClearStatus();
+                SetStatus("No hay datos para este reporte.");
+                return;
+            }
+            ClearStatus();
             dgvReportes.DataSource = reporte;
+        }
+
+        private void GuardarLibros()
+        {
+            try
+            {
+                var lines = new List<string>();
+                lines.Add("Id|Titulo|Autor|ISBN|Anio|Disponible");
+                foreach (var l in listaLibros)
+                {
+                    lines.Add($"{l.Id}|{l.Titulo}|{l.Autor}|{l.ISBN}|{l.Anio}|{l.Disponible}");
+                }
+                File.WriteAllLines(rutaLibros, lines);
+            }
+            catch { /* no bloquear cierre por errores de escritura */ }
+        }
+
+        private void GuardarSocios()
+        {
+            try
+            {
+                var lines = new List<string>();
+                lines.Add("Id|Nombre|Direccion|Telefono|Email|FechaRegistro");
+                foreach (var s in listaSocios)
+                {
+                    lines.Add($"{s.Id}|{s.Nombre}|{s.Direccion}|{s.Telefono}|{s.Email}|{s.FechaRegistro:dd/MM/yyyy}");
+                }
+                File.WriteAllLines(rutaSocios, lines);
+            }
+            catch { }
+        }
+
+        private void GuardarPrestamos()
+        {
+            try
+            {
+                var lines = new List<string>();
+                lines.Add("Id|IdLibro|IdSocio|FechaPrestamo|FechaDevolucion|Estado");
+                foreach (var p in listaPrestamos)
+                {
+                    var fechaDev = p.FechaDevolucion.HasValue ? p.FechaDevolucion.Value.ToString("dd/MM/yyyy") : "";
+                    lines.Add($"{p.Id}|{p.IdLibro}|{p.IdSocio}|{p.FechaPrestamo:dd/MM/yyyy}|{fechaDev}|{p.Estado}");
+                }
+                File.WriteAllLines(rutaPrestamos, lines);
+            }
+            catch { }
+        }
+
+        private void frmReportes_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            GuardarLibros();
+            GuardarSocios();
+            GuardarPrestamos();
         }
 
         private void btnSociosActivos_Click(object sender, EventArgs e)
@@ -137,6 +218,13 @@ namespace BibliotecaMDI
                 .Take(5)
                 .ToList();
             dgvReportes.DataSource = null;
+            if (reporte == null || reporte.Count == 0)
+            {
+                ClearStatus();
+                SetStatus("No hay datos para este reporte.");
+                return;
+            }
+            ClearStatus();
             dgvReportes.DataSource = reporte;
         }
 
@@ -154,12 +242,21 @@ namespace BibliotecaMDI
                               p.Estado
 
                           };
+            var lista = reporte.ToList();
             dgvReportes.DataSource = null;
-            dgvReportes.DataSource = reporte;
+            if (lista == null || lista.Count == 0)
+            {
+                ClearStatus();
+                SetStatus("No hay datos para este reporte.");
+                return;
+            }
+            ClearStatus();
+            dgvReportes.DataSource = lista;
         }
 
         private void btnPrestamosVencidos_Click(object sender, EventArgs e)
         {
+            
             var reporte = from p in listaPrestamos
                           join l in listaLibros on p.IdLibro equals l.Id
                           join s in listaSocios on p.IdSocio equals s.Id
@@ -172,8 +269,14 @@ namespace BibliotecaMDI
                               DiasPrestado= (DateTime.Now - p.FechaPrestamo).Days,
                               
                           };
+            var lista = reporte.ToList();
             dgvReportes.DataSource = null;
-            dgvReportes.DataSource = reporte;
+            if (lista == null || lista.Count == 0)
+            {
+                MessageBox.Show("No hay datos para este reporte.", "Reporte", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            dgvReportes.DataSource = lista;
         }
 
         private void btnLibrosDisponibles_Click(object sender, EventArgs e)
@@ -188,6 +291,13 @@ namespace BibliotecaMDI
                     x.ISBN
                 }) .ToList();
             dgvReportes.DataSource = null;
+            if (reporte == null || reporte.Count == 0)
+            {
+                ClearStatus();
+                SetStatus("No hay datos para este reporte.");
+                return;
+            }
+            ClearStatus();
             dgvReportes.DataSource = reporte;
         }
 
@@ -200,6 +310,11 @@ namespace BibliotecaMDI
                     s.Email
                 }).ToList();
             dgvReportes.DataSource = null;
+            if (reporte == null || reporte.Count == 0)
+            {
+                MessageBox.Show("No hay datos para este reporte.", "Reporte", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             dgvReportes.DataSource = reporte;
         }
     }

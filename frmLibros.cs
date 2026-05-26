@@ -13,6 +13,11 @@ using System.IO;
 
 namespace BibliotecaMDI
 {
+    /// <summary>
+    /// Formulario para gestionar una colección de libros: carga y guarda datos en un archivo de texto, muestra los
+    /// registros en un DataGridView y permite agregar, modificar, eliminar y buscar libros.
+    /// </summary>
+    
     public partial class frmLibros : Form
     {
         private List<Libro> listaLibros = new List<Libro>();
